@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Secure Paper Vault | EXAMCHAIN</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="paper-vault.css">
+</head>
+<body>
+    <div class="vault-layout">
+        <aside class="sidebar" id="sidebar">
+            <a href="../dashboard/dashboard.html" class="brand">
+                <span class="brand-mark">E</span>
+                <span>EXAM<span>CHAIN</span></span>
+            </a>
+
+            <div class="sidebar-caption">WORKSPACE</div>
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html">Overview</a>
+                <a href="../digital-twin/digital-twin.html">Digital Twin</a>
+                <a href="paper-vault.html" class="active">Secure Paper Vault</a>
+                <a href="../authorization/authorization.html">Authorization</a>
+                <a href="../blockchain/blockchain.html">Blockchain Ledger</a>
+                <a href="../distribution/distribution.html">Distribution</a>
+                <a href="../security-monitor/security-monitor.html">Security Monitor</a>
+                <a href="../audit/audit.html">Audit Trail</a>
+                <a href="../users/users.html">User Management</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Secure Environment Active
+            </div>
+        </aside>
+
+        <main class="vault-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="sidebarToggle">☰</button>
+                    <div>
+                        <span class="eyebrow">SECURE DOCUMENT INFRASTRUCTURE</span>
+                        <h1>Examination Paper Vault</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-status">
+                        <span class="online-dot"></span>
+                        ENCRYPTION LAYER ACTIVE
+                    </div>
+                    <div class="profile" id="profileName">Authorized User</div>
+                    <button class="logout-button" id="logoutButton">Logout</button>
+                </div>
+            </header>
+
+            <section class="vault-content">
+                <div class="page-intro">
+                    <div>
+                        <div class="section-tag">DOCUMENT SECURITY / 01</div>
+                        <h2>Protected Examination Repository</h2>
+                        <p>Register, fingerprint and verify confidential examination documents through a simulated secure storage environment.</p>
+                    </div>
+                    <div class="vault-indicator">
+                        <span class="pulse-dot"></span>
+                        VAULT OPERATIONAL
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">REGISTERED PAPERS</span>
+                        <strong id="totalPapers">00</strong>
+                        <span class="stat-foot">Documents in repository</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">VERIFIED DOCUMENTS</span>
+                        <strong id="verifiedPapers">00</strong>
+                        <span class="stat-foot">Integrity confirmed</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">PENDING APPROVAL</span>
+                        <strong id="pendingPapers">00</strong>
+                        <span class="stat-foot">Awaiting authorization</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">SECURITY INCIDENTS</span>
+                        <strong id="incidentCount">00</strong>
+                        <span class="stat-foot">Detected integrity issues</span>
+                    </div>
+                </div>
+
+                <div class="vault-grid">
+                    <section class="panel upload-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">DOCUMENT REGISTRATION</span>
+                                <h3>Register Examination Paper</h3>
+                            </div>
+                            <span class="panel-icon">＋</span>
+                        </div>
+
+                        <form id="uploadForm">
+                            <label class="field-label" for="paperTitle">Examination Title</label>
+                            <input type="text" id="paperTitle" placeholder="e.g. Advanced Data Structures" required>
+
+                            <div class="field-row">
+                                <div>
+                                    <label class="field-label" for="paperCode">Paper Code</label>
+                                    <input type="text" id="paperCode" placeholder="CSE-401" required>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="examSession">Exam Session</label>
+                                    <select id="examSession" required>
+                                        <option value="">Select session</option>
+                                        <option>Regular Examination</option>
+                                        <option>Supplementary Examination</option>
+                                        <option>Internal Assessment</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <label class="field-label">Examination Document</label>
+                            <label class="upload-zone" for="paperFile" id="uploadZone">
+                                <span class="upload-symbol">⇧</span>
+                                <strong>Drop examination document here</strong>
+                                <span>or browse files from your device</span>
+                                <small>PDF or DOCX · Maximum 25 MB</small>
+                                <input type="file" id="paperFile" accept=".pdf,.docx" required hidden>
+                            </label>
+
+                            <div class="selected-file" id="selectedFile">
+                                <span class="file-symbol">PDF</span>
+                                <div>
+                                    <strong id="fileName">No document selected</strong>
+                                    <small id="fileSize">Waiting for document</small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="primary-button" id="registerButton">
+                                Generate Fingerprint & Register
+                            </button>
+                            <p class="form-message" id="uploadMessage"></p>
+                        </form>
+                    </section>
+
+                    <section class="panel fingerprint-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">CRYPTOGRAPHIC VERIFICATION</span>
+                                <h3>SHA-256 Fingerprint Engine</h3>
+                            </div>
+                            <span class="secure-symbol">⌁</span>
+                        </div>
+
+                        <div class="fingerprint-visual">
+                            <div class="fingerprint-ring">
+                                <div class="fingerprint-core">SHA<br>256</div>
+                            </div>
+                            <span class="fingerprint-caption">DOCUMENT HASH GENERATION</span>
+                        </div>
+
+                        <div class="hash-result">
+                            <span>GENERATED DOCUMENT HASH</span>
+                            <code id="latestHash">Awaiting document fingerprint...</code>
+                        </div>
+
+                        <div class="hash-properties">
+                            <div><span>Algorithm</span><strong>SHA-256</strong></div>
+                            <div><span>Digest Length</span><strong>256 Bits</strong></div>
+                            <div><span>Verification</span><strong class="success-text" id="engineStatus">READY</strong></div>
+                        </div>
+
+                        <button class="secondary-button" id="verifyLatest">Verify Latest Document</button>
+                        <p class="verification-message" id="verificationMessage"></p>
+                    </section>
+                </div>
+
+                <section class="panel inventory-panel">
+                    <div class="panel-heading inventory-heading">
+                        <div>
+                            <span class="panel-kicker">REPOSITORY INDEX</span>
+                            <h3>Registered Examination Papers</h3>
+                        </div>
+                        <div class="inventory-tools">
+                            <input type="search" id="paperSearch" placeholder="Search documents...">
+                            <button class="secondary-button compact-button" id="refreshPapers">Refresh</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DOCUMENT</th>
+                                    <th>PAPER CODE</th>
+                                    <th>FINGERPRINT</th>
+                                    <th>STATUS</th>
+                                    <th>REGISTERED</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paperTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Loading secure repository...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel activity-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">SECURITY TELEMETRY</span>
+                            <h3>Vault Activity Monitor</h3>
+                        </div>
+                        <span class="live-label"><span class="online-dot"></span> LIVE FEED</span>
+                    </div>
+                    <div class="activity-feed" id="vaultActivity">
+                        <div class="empty-activity">Initializing repository monitoring...</div>
+                    </div>
+                </section>
+
+                <footer class="vault-footer">
+                    <span>EXAMCHAIN SECURITY INFRASTRUCTURE</span>
+                    <span>SHA-256 DOCUMENT INTEGRITY · PROTOTYPE ENVIRONMENT</span>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/utilities.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/authentication.js"></script>
+    <script src="../js/blockchain-engine.js"></script>
+    <script src="paper-vault.js"></script>
+</body>
+</html>

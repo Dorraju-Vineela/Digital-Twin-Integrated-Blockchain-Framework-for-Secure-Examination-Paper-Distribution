@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+    <title>Digital Twin Simulation | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="digital-twin.css">
+<link rel="stylesheet" href="digital-twin-effects.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script defer src="../js/utilities.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/authentication.js"></script>
+    <script defer src="../js/digital-twin-engine.js"></script>
+    <script defer src="../js/security-engine.js"></script>
+    <script defer src="digital-twin.js"></script>
+</head>
+
+<body>
+    <div class="twin-shell">
+
+        <aside class="twin-sidebar" id="sidebar">
+            <div class="twin-brand">
+                <div class="brand-symbol">E</div>
+                <div>
+                    <h2>EXAMCHAIN</h2>
+                    <span>SECURITY ECOSYSTEM</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">COMMAND CENTER</div>
+
+            <nav class="twin-navigation">
+                <a href="../dashboard/dashboard.html">Overview</a>
+                <a href="digital-twin.html" class="active">Digital Twin</a>
+                <a href="../paper-vault/paper-vault.html">Paper Vault</a>
+                <a href="../authorization/authorization.html">Authorization</a>
+                <a href="../blockchain/blockchain.html">Blockchain Ledger</a>
+                <a href="../distribution/distribution.html">Distribution</a>
+                <a href="../security-monitor/security-monitor.html">Security Monitor</a>
+                <a href="../audit/audit.html">Audit Trail</a>
+                <a href="../users/users.html">User Management</a>
+            </nav>
+
+            <div class="twin-sidebar-footer">
+                <span class="online-indicator"></span>
+                Simulation Environment Active
+            </div>
+        </aside>
+
+        <main class="twin-main">
+
+            <header class="twin-header">
+                <div class="header-title">
+                    <span>EXAMCHAIN / SIMULATION ENGINE</span>
+                    <h1>Digital Twin Environment</h1>
+                </div>
+
+                <div class="header-actions">
+                    <span class="simulation-badge">LIVE SIMULATION</span>
+                    <button id="twinReset">Reset Environment</button>
+                </div>
+            </header>
+
+            <section class="twin-introduction">
+                <div>
+                    <span class="section-eyebrow">VIRTUAL INFRASTRUCTURE MONITORING</span>
+                    <h2>Examination Security <span>Digital Replica</span></h2>
+                    <p>
+                        Monitor virtual examination infrastructure, observe secure
+                        paper movement and simulate cybersecurity incidents.
+                    </p>
+                </div>
+
+                <div class="environment-state">
+                    <span class="online-indicator"></span>
+                    <div>
+                        <strong id="environmentStatus">ENVIRONMENT OPERATIONAL</strong>
+                        <small>Virtual network monitoring enabled</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="twin-metrics">
+                <article class="twin-metric">
+                    <span>NETWORK NODES</span>
+                    <strong id="nodeCount">05</strong>
+                    <small>Virtual infrastructure</small>
+                </article>
+
+                <article class="twin-metric">
+                    <span>ACTIVE CONNECTIONS</span>
+                    <strong id="connectionCount">04</strong>
+                    <small>Secure communication links</small>
+                </article>
+
+                <article class="twin-metric">
+                    <span>TRANSMISSION STATUS</span>
+                    <strong id="transmissionStatus">IDLE</strong>
+                    <small>Paper distribution channel</small>
+                </article>
+
+                <article class="twin-metric">
+                    <span>THREAT EVENTS</span>
+                    <strong id="threatCount">00</strong>
+                    <small>Detected simulation incidents</small>
+                </article>
+            </section>
+
+            <section class="twin-workspace">
+
+                <div class="network-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">VIRTUAL NETWORK TOPOLOGY</span>
+                            <h3>Live Infrastructure Map</h3>
+                        </div>
+                        <span class="network-status" id="networkStatus">● NETWORK ONLINE</span>
+                    </div>
+
+                    <div class="network-viewport" id="networkViewport">
+                        <canvas id="twinCanvas"></canvas>
+
+                        <div class="network-grid"></div>
+
+                        <div class="network-overlay">
+                            <span>EXAMINATION NETWORK / INDIA</span>
+                            <span id="networkCoordinates">SYSTEM READY</span>
+                        </div>
+
+                        <div class="network-nodes" id="networkNodes">
+
+                            <div class="network-node authority-node" data-node="NODE-01">
+                                <div class="node-icon">01</div>
+                                <strong>Examination Authority</strong>
+                                <small>CONTROL CENTER</small>
+                                <span class="node-state">ONLINE</span>
+                            </div>
+
+                            <div class="network-node vault-node" data-node="NODE-02">
+                                <div class="node-icon">02</div>
+                                <strong>Secure Paper Vault</strong>
+                                <small>ENCRYPTED STORAGE</small>
+                                <span class="node-state">ONLINE</span>
+                            </div>
+
+                            <div class="network-node gateway-node" data-node="NODE-03">
+                                <div class="node-icon">03</div>
+                                <strong>Authorization Gateway</strong>
+                                <small>MULTI-SIGNATURE</small>
+                                <span class="node-state">ONLINE</span>
+                            </div>
+
+                            <div class="network-node university-node" data-node="NODE-04">
+                                <div class="node-icon">04</div>
+                                <strong>University Distribution</strong>
+                                <small>SECURE ROUTING</small>
+                                <span class="node-state">ONLINE</span>
+                            </div>
+
+                            <div class="network-node centre-node" data-node="NODE-05">
+                                <div class="node-icon">05</div>
+                                <strong>Examination Centre</strong>
+                                <small>FINAL DESTINATION</small>
+                                <span class="node-state">ONLINE</span>
+                            </div>
+
+                        </div>
+
+                        <div class="network-legend">
+                            <span><i class="legend-online"></i> Online</span>
+                            <span><i class="legend-offline"></i> Offline</span>
+                            <span><i class="legend-transfer"></i> Data Transfer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="simulation-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">SCENARIO CONTROL</span>
+                            <h3>Simulation Console</h3>
+                        </div>
+                        <span class="console-indicator">● READY</span>
+                    </div>
+
+                    <div class="simulation-description">
+                        Execute controlled security scenarios against the virtual network.
+                    </div>
+
+                    <button class="scenario-button" id="simulateTransfer">
+                        <span class="scenario-icon">↗</span>
+                        <span>
+                            <strong>Secure Paper Transfer</strong>
+                            <small>Simulate authorized distribution</small>
+                        </span>
+                        <span class="scenario-arrow">→</span>
+                    </button>
+
+                    <button class="scenario-button danger-scenario" data-threat="UNAUTHORIZED_ACCESS">
+                        <span class="scenario-icon">⌁</span>
+                        <span>
+                            <strong>Unauthorized Access</strong>
+                            <small>Simulate intrusion attempt</small>
+                        </span>
+                        <span class="scenario-arrow">→</span>
+                    </button>
+
+                    <button class="scenario-button danger-scenario" data-threat="TAMPERING">
+                        <span class="scenario-icon">⌘</span>
+                        <span>
+                            <strong>Paper Tampering</strong>
+                            <small>Simulate integrity violation</small>
+                        </span>
+                        <span class="scenario-arrow">→</span>
+                    </button>
+
+                    <button class="scenario-button warning-scenario" data-threat="NETWORK_FAILURE">
+                        <span class="scenario-icon">⌗</span>
+                        <span>
+                            <strong>Network Failure</strong>
+                            <small>Simulate node disconnection</small>
+                        </span>
+                        <span class="scenario-arrow">→</span>
+                    </button>
+
+                    <div class="response-box">
+                        <span>SECURITY RESPONSE ENGINE</span>
+                        <strong id="responseStatus">Awaiting simulation event</strong>
+                        <div class="response-line">
+                            <span id="responseIndicator"></span>
+                        </div>
+                    </div>
+                </aside>
+
+            </section>
+
+            <section class="twin-bottom-grid">
+
+                <div class="panel node-monitor-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">INFRASTRUCTURE HEALTH</span>
+                            <h3>Virtual Node Monitor</h3>
+                        </div>
+                        <span class="monitor-label">AUTO REFRESH</span>
+                    </div>
+
+                    <div class="node-monitor-list" id="twinNodeMonitor">
+                        <div class="monitor-placeholder">Initializing virtual infrastructure...</div>
+                    </div>
+                </div>
+
+                <div class="panel event-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">SYSTEM TELEMETRY</span>
+                            <h3>Live Event Stream</h3>
+                        </div>
+                        <span class="stream-label">● STREAMING</span>
+                    </div>
+
+                    <div class="event-stream" id="twinEventStream">
+                        <div class="event-placeholder">Waiting for simulation events...</div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="twin-footer">
+                <span>EXAMCHAIN DIGITAL TWIN ENGINE</span>
+                <span>RESEARCH PROTOTYPE · SIMULATED ENVIRONMENT</span>
+            </footer>
+
+        </main>
+    </div>
+</body>
+</html>

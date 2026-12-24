@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Security Operations | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="security-monitor.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="security-monitor-page">
+
+    <canvas id="securityCanvas"></canvas>
+
+    <div class="dashboard-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-symbol">E</div>
+                <div class="brand-copy">
+                    <strong>EXAMCHAIN</strong>
+                    <span>SECURITY FRAMEWORK</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">COMMAND CENTRE</div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html" class="nav-link">
+                    <span>◈</span> Overview
+                </a>
+                <a href="../digital-twin/digital-twin.html" class="nav-link">
+                    <span>◇</span> Digital Twin
+                </a>
+                <a href="../paper-vault/paper-vault.html" class="nav-link">
+                    <span>▣</span> Paper Vault
+                </a>
+                <a href="../authorization/authorization.html" class="nav-link">
+                    <span>⌘</span> Authorization
+                </a>
+                <a href="../blockchain/blockchain.html" class="nav-link">
+                    <span>⬡</span> Blockchain Ledger
+                </a>
+                <a href="../distribution/distribution.html" class="nav-link">
+                    <span>⇄</span> Distribution
+                </a>
+                <a href="security-monitor.html" class="nav-link active">
+                    <span>⛨</span> Security Monitor
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-pulse"></span>
+                    <span>SECURITY SYSTEM ACTIVE</span>
+                </div>
+                <button id="logoutButton" class="logout-button">↪ Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+                    <div>
+                        <div class="breadcrumb">EXAMCHAIN / SECURITY</div>
+                        <h1>Security Operations Centre</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span class="status-pulse"></span>
+                        LIVE MONITORING
+                    </div>
+                    <div class="profile-panel">
+                        <div class="profile-avatar" id="profileAvatar">A</div>
+                        <div>
+                            <strong id="profileName">Administrator</strong>
+                            <span id="profileRole">Security Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="security-banner">
+                <div>
+                    <span class="eyebrow">THREAT INTELLIGENCE NETWORK</span>
+                    <h2>Protecting the Examination Ecosystem</h2>
+                    <p>Continuous surveillance of paper integrity, authorization activity and blockchain infrastructure.</p>
+                </div>
+                <div class="security-score-panel">
+                    <span>OVERALL SECURITY SCORE</span>
+                    <strong id="securityScore">98<span>/100</span></strong>
+                    <div class="score-track"><div id="securityScoreBar"></div></div>
+                    <small id="securityStatus">SYSTEM DEFENCES OPTIMAL</small>
+                </div>
+            </section>
+
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <span>ACTIVE THREATS</span>
+                    <strong id="activeThreats">00</strong>
+                    <small>Detected security events</small>
+                    <div class="metric-icon">⌁</div>
+                </article>
+
+                <article class="metric-card">
+                    <span>BLOCKED ATTEMPTS</span>
+                    <strong id="blockedAttempts">00</strong>
+                    <small>Prevented system violations</small>
+                    <div class="metric-icon">⛨</div>
+                </article>
+
+                <article class="metric-card">
+                    <span>INTEGRITY CHECKS</span>
+                    <strong id="integrityChecks">00</strong>
+                    <small>Paper verification records</small>
+                    <div class="metric-icon">◈</div>
+                </article>
+
+                <article class="metric-card">
+                    <span>NETWORK NODES</span>
+                    <strong id="protectedNodes">05</strong>
+                    <small>Monitored infrastructure nodes</small>
+                    <div class="metric-icon">⬡</div>
+                </article>
+            </section>
+
+            <section class="monitor-grid">
+
+                <article class="monitor-panel threat-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">LIVE THREAT VISUALIZATION</span>
+                            <h3>Security Network Map</h3>
+                        </div>
+                        <span class="panel-tag">REAL-TIME</span>
+                    </div>
+
+                    <div class="network-stage">
+                        <canvas id="securityNetworkCanvas"></canvas>
+                        <div class="network-overlay">
+                            <span>ENCRYPTED NETWORK</span>
+                            <span id="networkHealth">ALL SYSTEMS NOMINAL</span>
+                        </div>
+                    </div>
+
+                    <div class="network-legend">
+                        <span><i class="legend-dot online"></i> Secure Node</span>
+                        <span><i class="legend-dot warning"></i> Warning</span>
+                        <span><i class="legend-dot danger"></i> Threat Detected</span>
+                    </div>
+                </article>
+
+                <article class="monitor-panel assessment-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">SECURITY DIAGNOSTICS</span>
+                            <h3>System Assessment</h3>
+                        </div>
+                        <span class="assessment-icon">⌬</span>
+                    </div>
+
+                    <div class="assessment-item">
+                        <div><span>Blockchain Integrity</span><strong id="blockchainHealth">SECURE</strong></div>
+                        <div class="assessment-track"><i id="blockchainHealthBar"></i></div>
+                    </div>
+
+                    <div class="assessment-item">
+                        <div><span>Digital Twin Connectivity</span><strong id="twinHealth">ONLINE</strong></div>
+                        <div class="assessment-track"><i id="twinHealthBar"></i></div>
+                    </div>
+
+                    <div class="assessment-item">
+                        <div><span>Paper Vault Protection</span><strong id="vaultHealth">ACTIVE</strong></div>
+                        <div class="assessment-track"><i id="vaultHealthBar"></i></div>
+                    </div>
+
+                    <div class="assessment-item">
+                        <div><span>Authorization Security</span><strong id="authorizationHealth">ACTIVE</strong></div>
+                        <div class="assessment-track"><i id="authorizationHealthBar"></i></div>
+                    </div>
+
+                    <button id="runAssessment" class="assessment-button">Run Security Assessment ↗</button>
+                    <p id="assessmentMessage" class="panel-message">Awaiting diagnostic command.</p>
+                </article>
+
+            </section>
+
+            <section class="monitor-grid lower-grid">
+
+                <article class="monitor-panel event-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">CONTINUOUS SURVEILLANCE</span>
+                            <h3>Security Event Stream</h3>
+                        </div>
+                        <button id="refreshEvents" class="panel-action">↻ Refresh</button>
+                    </div>
+
+                    <div class="event-feed" id="securityEventFeed">
+                        <div class="empty-state">Loading security intelligence...</div>
+                    </div>
+                </article>
+
+                <article class="monitor-panel threat-control-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">CONTROLLED SIMULATION</span>
+                            <h3>Threat Response Lab</h3>
+                        </div>
+                        <span class="simulation-tag">DEMO MODE</span>
+                    </div>
+
+                    <p class="control-description">Simulate security scenarios to observe how the monitoring framework responds.</p>
+
+                    <button class="threat-action" data-threat="UNAUTHORIZED_ACCESS">
+                        <span>◉</span>
+                        <div><strong>Unauthorized Access</strong><small>Simulate access violation</small></div>
+                        <b>→</b>
+                    </button>
+
+                    <button class="threat-action" data-threat="INTEGRITY_MISMATCH">
+                        <span>⌁</span>
+                        <div><strong>Paper Integrity Breach</strong><small>Simulate document tampering</small></div>
+                        <b>→</b>
+                    </button>
+
+                    <button class="threat-action" data-threat="NETWORK_INTRUSION">
+                        <span>⬡</span>
+                        <div><strong>Network Intrusion</strong><small>Simulate node compromise</small></div>
+                        <b>→</b>
+                    </button>
+
+                    <div class="response-console" id="responseConsole">
+                        <span class="console-indicator"></span>
+                        RESPONSE ENGINE STANDBY
+                    </div>
+                </article>
+
+            </section>
+
+            <footer class="monitor-footer">
+                <span>EXAMCHAIN SECURITY INTELLIGENCE ENGINE</span>
+                <span id="lastUpdated">INITIALIZING MONITOR...</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="../js/utilities.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/authentication.js"></script>
+    <script src="../js/blockchain-engine.js"></script>
+    <script src="../js/digital-twin-engine.js"></script>
+    <script src="../js/security-engine.js"></script>
+    <script src="security-monitor.js"></script>
+
+</body>
+</html>

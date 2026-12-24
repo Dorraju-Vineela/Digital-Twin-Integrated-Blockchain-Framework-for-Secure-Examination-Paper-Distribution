@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Multi-Signature Authorization | EXAMCHAIN</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="authorization.css">
+</head>
+<body>
+    <div class="auth-layout">
+        <aside class="sidebar" id="sidebar">
+            <a href="../dashboard/dashboard.html" class="brand">
+                <span class="brand-mark">E</span>
+                <span>EXAM<span>CHAIN</span></span>
+            </a>
+
+            <div class="sidebar-caption">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html">Overview</a>
+                <a href="../digital-twin/digital-twin.html">Digital Twin</a>
+                <a href="../paper-vault/paper-vault.html">Secure Paper Vault</a>
+                <a href="authorization.html" class="active">Authorization</a>
+                <a href="../blockchain/blockchain.html">Blockchain Ledger</a>
+                <a href="../distribution/distribution.html">Distribution</a>
+                <a href="../security-monitor/security-monitor.html">Security Monitor</a>
+                <a href="../audit/audit.html">Audit Trail</a>
+                <a href="../users/users.html">User Management</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Authorization Gateway Active
+            </div>
+        </aside>
+
+        <main class="auth-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="sidebarToggle">☰</button>
+                    <div>
+                        <span class="eyebrow">GOVERNANCE & ACCESS CONTROL</span>
+                        <h1>Multi-Signature Authorization</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="gateway-status">
+                        <span class="online-dot"></span>
+                        RELEASE GATE ACTIVE
+                    </div>
+                    <div class="profile" id="profileName">Authorized User</div>
+                    <button class="logout-button" id="logoutButton">Logout</button>
+                </div>
+            </header>
+
+            <section class="auth-content">
+                <div class="page-intro">
+                    <div>
+                        <span class="section-tag">TRUST ARCHITECTURE / 02</span>
+                        <h2>Examination Release Control</h2>
+                        <p>Every confidential examination paper must pass independent institutional authorization before entering the distribution network.</p>
+                    </div>
+
+                    <div class="gate-status">
+                        <span class="gate-light"></span>
+                        <div>
+                            <strong>SECURITY GATE</strong>
+                            <small id="gateStatus">AWAITING AUTHORIZATIONS</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="authorization-stats">
+                    <div class="stat-card">
+                        <span>PENDING DECISIONS</span>
+                        <strong id="pendingCount">00</strong>
+                        <small>Awaiting authority review</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>FULLY AUTHORIZED</span>
+                        <strong id="approvedCount">00</strong>
+                        <small>Release eligible</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>REJECTED REQUESTS</span>
+                        <strong id="rejectedCount">00</strong>
+                        <small>Release blocked</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>ACTIVE SIGNATURES</span>
+                        <strong id="signatureCount">00</strong>
+                        <small>Recorded approvals</small>
+                    </div>
+                </div>
+
+                <section class="panel signature-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">INSTITUTIONAL TRUST LAYER</span>
+                            <h3>Three-Authority Authorization Protocol</h3>
+                        </div>
+                        <span class="protocol-tag">3-LEVEL APPROVAL</span>
+                    </div>
+
+                    <div class="signature-flow">
+                        <div class="authority-card" data-authority="Principal">
+                            <div class="authority-icon">P</div>
+                            <span class="authority-level">LEVEL 01</span>
+                            <h4>Principal</h4>
+                            <p>Institutional authorization authority</p>
+                            <div class="signature-status" id="principalStatus">AWAITING SIGNATURE</div>
+                        </div>
+
+                        <div class="flow-connector"><span></span></div>
+
+                        <div class="authority-card" data-authority="Controller">
+                            <div class="authority-icon">C</div>
+                            <span class="authority-level">LEVEL 02</span>
+                            <h4>Controller of Examinations</h4>
+                            <p>Examination integrity verification</p>
+                            <div class="signature-status" id="controllerStatus">AWAITING SIGNATURE</div>
+                        </div>
+
+                        <div class="flow-connector"><span></span></div>
+
+                        <div class="authority-card" data-authority="Administrator">
+                            <div class="authority-icon">A</div>
+                            <span class="authority-level">LEVEL 03</span>
+                            <h4>Examination Administrator</h4>
+                            <p>Final release authorization</p>
+                            <div class="signature-status" id="administratorStatus">AWAITING SIGNATURE</div>
+                        </div>
+                    </div>
+
+                    <div class="release-gate">
+                        <div class="gate-icon">◈</div>
+                        <div>
+                            <strong>EXAMINATION RELEASE GATE</strong>
+                            <span id="releaseMessage">All three authorities must approve before release.</span>
+                        </div>
+                        <span class="gate-lock" id="releaseIndicator">LOCKED</span>
+                    </div>
+                </section>
+
+                <section class="authorization-workspace">
+                    <div class="panel paper-queue">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">APPROVAL WORKFLOW</span>
+                                <h3>Examination Authorization Queue</h3>
+                            </div>
+                            <span class="queue-count" id="queueCount">00 PAPERS</span>
+                        </div>
+
+                        <div class="queue-filter">
+                            <input type="search" id="paperSearch" placeholder="Search by title or paper code...">
+                            <select id="statusFilter">
+                                <option value="ALL">All Requests</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="APPROVED">Authorized</option>
+                                <option value="REJECTED">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div id="authorizationQueue" class="authorization-queue">
+                            <div class="empty-state">Loading authorization requests...</div>
+                        </div>
+                    </div>
+
+                    <div class="panel approval-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">AUTHORITY DECISION</span>
+                                <h3>Review & Sign</h3>
+                            </div>
+                            <span class="approval-symbol">✓</span>
+                        </div>
+
+                        <div class="selected-paper" id="selectedPaper">
+                            <div class="selection-placeholder">
+                                <div class="placeholder-icon">⌕</div>
+                                <strong>Select an examination paper</strong>
+                                <span>Choose a request from the authorization queue to review its details.</span>
+                            </div>
+                        </div>
+
+                        <div class="decision-area">
+                            <label for="approvalRemarks">Authorization Remarks</label>
+                            <textarea id="approvalRemarks" placeholder="Enter verification remarks or reason for rejection..."></textarea>
+
+                            <div class="decision-buttons">
+                                <button class="approve-button" id="approveButton" disabled>Approve & Sign</button>
+                                <button class="reject-button" id="rejectButton" disabled>Reject Request</button>
+                            </div>
+
+                            <p class="decision-message" id="decisionMessage"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel history-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">IMMUTABLE EVENT RECORD</span>
+                            <h3>Authorization History</h3>
+                        </div>
+                        <span class="live-tag">SECURITY LOG</span>
+                    </div>
+
+                    <div class="history-table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>EXAMINATION PAPER</th>
+                                    <th>AUTHORITY</th>
+                                    <th>DECISION</th>
+                                    <th>REMARKS</th>
+                                    <th>TIMESTAMP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="authorizationHistory">
+                                <tr>
+                                    <td colspan="5" class="empty-state">No authorization events recorded.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <footer class="auth-footer">
+                    <span>EXAMCHAIN · MULTI-SIGNATURE TRUST PROTOCOL</span>
+                    <span>THREE-AUTHORITY GOVERNANCE · PROTOTYPE ENVIRONMENT</span>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/utilities.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/authentication.js"></script>
+    <script src="../js/blockchain-engine.js"></script>
+    <script src="authorization.js"></script>
+</body>
+</html>

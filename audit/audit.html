@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Audit Trail | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="audit.css">
+</head>
+<body class="audit-page">
+
+    <div class="audit-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-symbol">E</div>
+                <div class="brand-copy">
+                    <strong>EXAMCHAIN</strong>
+                    <span>SECURITY FRAMEWORK</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">COMMAND CENTRE</div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html" class="nav-link"><span>◈</span> Overview</a>
+                <a href="../digital-twin/digital-twin.html" class="nav-link"><span>◇</span> Digital Twin</a>
+                <a href="../paper-vault/paper-vault.html" class="nav-link"><span>▣</span> Paper Vault</a>
+                <a href="../authorization/authorization.html" class="nav-link"><span>⌘</span> Authorization</a>
+                <a href="../blockchain/blockchain.html" class="nav-link"><span>⬡</span> Blockchain Ledger</a>
+                <a href="../distribution/distribution.html" class="nav-link"><span>⇄</span> Distribution</a>
+                <a href="../security-monitor/security-monitor.html" class="nav-link"><span>⛨</span> Security Monitor</a>
+                <a href="audit.html" class="nav-link active"><span>≋</span> Audit Trail</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-pulse"></span>
+                    AUDIT RECORDING ACTIVE
+                </div>
+                <button id="logoutButton" class="logout-button">↪ Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+                    <div>
+                        <div class="breadcrumb">EXAMCHAIN / GOVERNANCE</div>
+                        <h1>Audit Trail Intelligence</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="recording-indicator">
+                        <span class="status-pulse"></span>
+                        RECORDING EVENTS
+                    </div>
+                    <div class="profile-panel">
+                        <div class="profile-avatar" id="profileAvatar">A</div>
+                        <div>
+                            <strong id="profileName">Administrator</strong>
+                            <span id="profileRole">System Auditor</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="audit-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow">IMMUTABLE ACTIVITY INTELLIGENCE</span>
+                    <h2>Every Action Leaves a Trace.</h2>
+                    <p>A unified forensic record of examination paper operations, authorization decisions, blockchain transactions and system activity.</p>
+                    <div class="hero-status">
+                        <span class="status-pulse"></span>
+                        AUDIT ENGINE OPERATIONAL
+                    </div>
+                </div>
+
+                <div class="audit-visual">
+                    <div class="audit-orbit orbit-one"></div>
+                    <div class="audit-orbit orbit-two"></div>
+                    <div class="audit-core">≋</div>
+                    <span class="orbit-label label-one">TRACE</span>
+                    <span class="orbit-label label-two">VERIFY</span>
+                    <span class="orbit-label label-three">RECORD</span>
+                </div>
+            </section>
+
+            <section class="audit-stats">
+                <article class="stat-card">
+                    <span>TOTAL EVENTS</span>
+                    <strong id="totalEvents">000</strong>
+                    <small>Recorded platform activities</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>SECURITY EVENTS</span>
+                    <strong id="securityEvents">000</strong>
+                    <small>Threats and security actions</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>BLOCKCHAIN RECORDS</span>
+                    <strong id="blockchainRecords">000</strong>
+                    <small>Ledger-linked records</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>VERIFICATION STATUS</span>
+                    <strong id="verificationStatus" class="verified-text">PENDING</strong>
+                    <small id="verificationDescription">Awaiting integrity analysis</small>
+                </article>
+            </section>
+
+            <section class="audit-workspace">
+
+                <div class="workspace-heading">
+                    <div>
+                        <span class="eyebrow">FORENSIC ACTIVITY DATABASE</span>
+                        <h3>System Event Registry</h3>
+                    </div>
+                    <div class="workspace-actions">
+                        <button id="exportAudit" class="export-button">↓ Export Records</button>
+                        <button id="verifyAudit" class="verify-button">⬡ Verify Integrity</button>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="auditSearch" placeholder="Search actions, users, event IDs...">
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="ALL">All Categories</option>
+                        <option value="AUTH">Authentication</option>
+                        <option value="PAPER">Paper Management</option>
+                        <option value="AUTHORIZATION">Authorization</option>
+                        <option value="BLOCKCHAIN">Blockchain</option>
+                        <option value="DISTRIBUTION">Distribution</option>
+                        <option value="SECURITY">Security</option>
+                        <option value="SYSTEM">System Activity</option>
+                    </select>
+
+                    <select id="severityFilter">
+                        <option value="ALL">All Severity</option>
+                        <option value="INFO">Information</option>
+                        <option value="WARNING">Warning</option>
+                        <option value="ERROR">Critical / Error</option>
+                    </select>
+
+                    <button id="resetFilters" class="reset-button">Reset</button>
+                </div>
+
+                <div class="registry-summary">
+                    <span>TRANSACTION HISTORY</span>
+                    <span id="recordCount">0 RECORDS</span>
+                </div>
+
+                <div class="table-container">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>EVENT IDENTIFIER</th>
+                                <th>ACTIVITY</th>
+                                <th>ACTOR</th>
+                                <th>CATEGORY</th>
+                                <th>TIMESTAMP</th>
+                                <th>SEVERITY</th>
+                                <th>DETAILS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">Loading audit records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="paginationInfo">Showing 0 records</span>
+                    <div class="pagination">
+                        <button id="previousPage">←</button>
+                        <span id="currentPage">1 / 1</span>
+                        <button id="nextPage">→</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="audit-bottom-grid">
+
+                <article class="integrity-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">RECORD AUTHENTICITY</span>
+                            <h3>Audit Integrity Verification</h3>
+                        </div>
+                        <span class="integrity-icon">⬡</span>
+                    </div>
+
+                    <div class="integrity-result" id="integrityResult">
+                        <div class="integrity-symbol">⌬</div>
+                        <div>
+                            <strong id="integrityTitle">Verification Required</strong>
+                            <p id="integrityMessage">Run an integrity check to analyze the recorded audit history.</p>
+                        </div>
+                    </div>
+
+                    <div class="integrity-details">
+                        <div><span>Audit Records</span><strong id="checkedRecords">0</strong></div>
+                        <div><span>Blockchain Blocks</span><strong id="checkedBlocks">0</strong></div>
+                        <div><span>Last Verification</span><strong id="lastVerification">Not performed</strong></div>
+                    </div>
+                </article>
+
+                <article class="timeline-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">ACTIVITY SEQUENCE</span>
+                            <h3>Latest System Milestones</h3>
+                        </div>
+                    </div>
+                    <div class="timeline" id="auditTimeline">
+                        <div class="timeline-empty">Collecting platform activity...</div>
+                    </div>
+                </article>
+
+            </section>
+
+            <footer class="audit-footer">
+                <span>EXAMCHAIN FORENSIC AUDIT INTELLIGENCE</span>
+                <span id="auditLastUpdated">INITIALIZING...</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="../js/utilities.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/authentication.js"></script>
+    <script src="../js/blockchain-engine.js"></script>
+    <script src="audit.js"></script>
+
+</body>
+</html>

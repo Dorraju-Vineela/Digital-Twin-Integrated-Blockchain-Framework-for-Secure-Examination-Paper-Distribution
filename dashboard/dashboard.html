@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Command Center | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <script src="../js/utilities.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/authentication.js" defer></script>
+    <script src="../js/blockchain-engine.js" defer></script>
+    <script src="../js/digital-twin-engine.js" defer></script>
+    <script src="../js/security-engine.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="../index.html" class="sidebar-brand">
+            <span class="brand-symbol">E</span>
+            <span>EXAM<span>CHAIN</span></span>
+        </a>
+
+        <div class="sidebar-label">COMMAND CENTER</div>
+
+        <nav class="sidebar-navigation">
+            <a href="dashboard.html" class="nav-item active">
+                <span>◈</span> Overview
+            </a>
+
+            <a href="../digital-twin/digital-twin.html" class="nav-item">
+                <span>◎</span> Digital Twin
+            </a>
+
+            <a href="../paper-vault/paper-vault.html" class="nav-item">
+                <span>▣</span> Secure Paper Vault
+            </a>
+
+            <a href="../authorization/authorization.html" class="nav-item">
+                <span>⌘</span> Authorization
+            </a>
+
+            <a href="../blockchain/blockchain.html" class="nav-item">
+                <span>⬡</span> Blockchain Ledger
+            </a>
+
+            <a href="../distribution/distribution.html" class="nav-item">
+                <span>⇄</span> Distribution
+            </a>
+
+            <div class="sidebar-label secondary-label">SECURITY OPERATIONS</div>
+
+            <a href="../security-monitor/security-monitor.html" class="nav-item">
+                <span>⌁</span> Threat Intelligence
+            </a>
+
+            <a href="../audit/audit.html" class="nav-item">
+                <span>≡</span> Audit Trail
+            </a>
+
+            <a href="../users/users.html" class="nav-item">
+                <span>♙</span> User Management
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-network">
+                <span class="network-pulse"></span>
+                <div>
+                    <strong>Network Operational</strong>
+                    <small>EXAMCHAIN prototype</small>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                <span>↪</span> Secure Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <div class="breadcrumb">EXAMCHAIN / OVERVIEW</div>
+                    <h1>Command Center</h1>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-status">
+                    <span class="network-pulse"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <div class="header-clock" id="systemClock">--:--:--</div>
+
+                <div class="profile-box">
+                    <div class="profile-avatar" id="profileAvatar">A</div>
+                    <div>
+                        <strong id="profileName">Administrator</strong>
+                        <small id="profileRole">Authorized User</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <div>
+                    <div class="section-eyebrow">SECURE EXAMINATION INFRASTRUCTURE</div>
+                    <h2>Security Operations Overview</h2>
+                    <p>
+                        Monitor examination integrity, authorization workflows,
+                        blockchain activity and distribution infrastructure.
+                    </p>
+                </div>
+
+                <div class="date-display" id="currentDate">Loading date...</div>
+            </div>
+
+            <section class="metrics-grid">
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>REGISTERED PAPERS</span>
+                        <span class="metric-icon cyan">▣</span>
+                    </div>
+                    <div class="metric-value" id="totalPapers">00</div>
+                    <div class="metric-description">Secure vault records</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>AUTHORIZATIONS</span>
+                        <span class="metric-icon purple">⌘</span>
+                    </div>
+                    <div class="metric-value" id="totalApprovals">00</div>
+                    <div class="metric-description">Recorded approval entries</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>BLOCKCHAIN RECORDS</span>
+                        <span class="metric-icon blue">⬡</span>
+                    </div>
+                    <div class="metric-value" id="totalBlocks">00</div>
+                    <div class="metric-description">Hash-linked ledger blocks</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>SECURITY INCIDENTS</span>
+                        <span class="metric-icon red">⌁</span>
+                    </div>
+                    <div class="metric-value" id="totalThreats">00</div>
+                    <div class="metric-description">Detected security events</div>
+                </article>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <article class="dashboard-panel blockchain-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">DISTRIBUTED LEDGER</span>
+                            <h3>Blockchain Network</h3>
+                        </div>
+                        <span class="panel-status" id="blockchainStatus">
+                            INITIALIZING
+                        </span>
+                    </div>
+
+                    <div class="blockchain-visual" id="blockchainVisual">
+                        <div class="chain-line"></div>
+
+                        <div class="chain-node">
+                            <div class="chain-node-icon">⬡</div>
+                            <small>GENESIS</small>
+                        </div>
+
+                        <div class="chain-node">
+                            <div class="chain-node-icon">⬡</div>
+                            <small>RECORD</small>
+                        </div>
+
+                        <div class="chain-node">
+                            <div class="chain-node-icon">⬡</div>
+                            <small>VALIDATE</small>
+                        </div>
+
+                        <div class="chain-node">
+                            <div class="chain-node-icon">⬡</div>
+                            <small>LEDGER</small>
+                        </div>
+                    </div>
+
+                    <div class="blockchain-information">
+                        <div>
+                            <small>LATEST BLOCK HASH</small>
+                            <strong id="latestBlockHash">Awaiting ledger initialization</strong>
+                        </div>
+                        <a href="../blockchain/blockchain.html">Explore Ledger →</a>
+                    </div>
+                </article>
+
+                <article class="dashboard-panel twin-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">VIRTUAL INFRASTRUCTURE</span>
+                            <h3>Digital Twin Network</h3>
+                        </div>
+                        <span class="live-label">
+                            <span class="network-pulse"></span>
+                            LIVE SIMULATION
+                        </span>
+                    </div>
+
+                    <div class="twin-nodes" id="twinNodes">
+                        <div class="twin-node">
+                            <span class="twin-node-dot"></span>
+                            <span>Examination Authority</span>
+                            <strong>ONLINE</strong>
+                        </div>
+
+                        <div class="twin-node">
+                            <span class="twin-node-dot"></span>
+                            <span>Secure Paper Vault</span>
+                            <strong>ONLINE</strong>
+                        </div>
+
+                        <div class="twin-node">
+                            <span class="twin-node-dot"></span>
+                            <span>Authorization Gateway</span>
+                            <strong>ONLINE</strong>
+                        </div>
+
+                        <div class="twin-node">
+                            <span class="twin-node-dot"></span>
+                            <span>University Distribution</span>
+                            <strong>ONLINE</strong>
+                        </div>
+
+                        <div class="twin-node">
+                            <span class="twin-node-dot"></span>
+                            <span>Examination Centre</span>
+                            <strong>ONLINE</strong>
+                        </div>
+                    </div>
+
+                    <a href="../digital-twin/digital-twin.html" class="panel-link">
+                        Open Digital Twin Environment →
+                    </a>
+                </article>
+
+                <article class="dashboard-panel security-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">CYBER DEFENSE</span>
+                            <h3>Security Intelligence</h3>
+                        </div>
+                        <span class="security-indicator">PROTECTED</span>
+                    </div>
+
+                    <div class="security-score">
+                        <div class="score-ring">
+                            <div>
+                                <strong id="securityScore">100</strong>
+                                <small>RISK SCORE</small>
+                            </div>
+                        </div>
+
+                        <div class="score-information">
+                            <strong id="securityStatus">Environment Stable</strong>
+                            <p>Rule-based security monitoring</p>
+                        </div>
+                    </div>
+
+                    <div class="security-summary">
+                        <div>
+                            <span class="severity-dot critical"></span>
+                            Critical
+                            <strong id="criticalThreats">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="severity-dot high"></span>
+                            High
+                            <strong id="highThreats">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="severity-dot medium"></span>
+                            Medium
+                            <strong id="mediumThreats">0</strong>
+                        </div>
+                    </div>
+
+                    <a href="../security-monitor/security-monitor.html" class="panel-link">
+                        Open Threat Intelligence →
+                    </a>
+                </article>
+
+                <article class="dashboard-panel activity-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-eyebrow">SYSTEM TELEMETRY</span>
+                            <h3>Recent Security Activity</h3>
+                        </div>
+                        <a href="../audit/audit.html" class="view-all">View All →</a>
+                    </div>
+
+                    <div class="activity-list" id="recentActivity">
+                        <div class="empty-activity">
+                            <span>◈</span>
+                            <p>Awaiting system activity...</p>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>EXAMCHAIN · DIGITAL TWIN BLOCKCHAIN FRAMEWORK</span>
+                <span>RESEARCH PROTOTYPE · SIMULATED NETWORK ENVIRONMENT</span>
+            </footer>
+
+        </section>
+    </main>
+
+</body>
+</html>

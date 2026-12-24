@@ -1,0 +1,263 @@
+
+@keyframes orbit-rotation {
+    from {
+        transform: rotateX(68deg) rotateZ(0deg);
+    }
+    to {
+        transform: rotateX(68deg) rotateZ(360deg);
+    }
+}
+
+@keyframes orbit-reverse {
+    from {
+        transform: rotateX(68deg) rotateZ(360deg);
+    }
+    to {
+        transform: rotateX(68deg) rotateZ(0deg);
+    }
+}
+
+@keyframes core-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 35px rgba(0, 217, 255, 0.12),
+            inset 0 0 30px rgba(0, 217, 255, 0.05);
+    }
+    50% {
+        box-shadow:
+            0 0 75px rgba(0, 217, 255, 0.32),
+            inset 0 0 40px rgba(0, 217, 255, 0.13);
+    }
+}
+
+@keyframes ring-pulse {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes floating-motion {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes floating-reverse {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(11px);
+    }
+}
+
+@keyframes status-blink {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px var(--green);
+    }
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px var(--green);
+    }
+}
+
+@keyframes glow-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes hologram-flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    48% {
+        opacity: 0.95;
+    }
+    50% {
+        opacity: 0.78;
+    }
+    52% {
+        opacity: 1;
+    }
+}
+
+@keyframes scan-line {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.5;
+    }
+    85% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes node-travel {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(80px, -40px);
+        opacity: 0;
+    }
+}
+
+.orbit-outer {
+    animation: orbit-rotation 32s linear infinite;
+}
+
+.orbit-middle {
+    animation: orbit-reverse 25s linear infinite;
+}
+
+.orbit-inner {
+    animation: orbit-rotation 18s linear infinite;
+}
+
+.core-container {
+    animation: core-pulse 4s ease-in-out infinite;
+}
+
+.core-ring {
+    animation: ring-pulse 4s ease-in-out infinite;
+}
+
+.core-ring-two {
+    animation-delay: 1s;
+}
+
+.card-blockchain {
+    animation: floating-motion 5s ease-in-out infinite;
+}
+
+.card-twin {
+    animation: floating-reverse 6s ease-in-out infinite;
+}
+
+.card-security {
+    animation: floating-motion 5.5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.mini-status,
+.status-indicator {
+    animation: status-blink 2s ease-in-out infinite;
+}
+
+.hero-content {
+    animation: fade-up 0.9s ease both;
+}
+
+.hero-visual {
+    animation: fade-in 1.4s ease both;
+}
+
+.metric-card {
+    animation: fade-up 0.8s ease both;
+}
+
+.metric-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.metric-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.metric-card:nth-child(4) {
+    animation-delay: 0.36s;
+}
+
+.technology-card:hover .tech-icon {
+    animation: hologram-flicker 1.2s ease-in-out infinite;
+}
+
+.primary-button {
+    background-size: 200% 100%;
+}
+
+.primary-button:hover {
+    background-image: linear-gradient(
+        110deg,
+        #69eaff,
+        #1687ff,
+        #69eaff
+    );
+    animation: glow-flow 2s linear infinite;
+}
+
+.architecture-flow .flow-node:hover {
+    animation: hologram-flicker 1.5s ease-in-out infinite;
+}
+
+.security-indicator:hover {
+    background: rgba(0, 217, 255, 0.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .core-container,
+    .core-ring,
+    .floating-card,
+    .mini-status,
+    .status-indicator {
+        animation: none !important;
+    }
+}

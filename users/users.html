@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>User Management | EXAMCHAIN</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="users.css">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="user-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">E</div>
+                <div>
+                    <h2>EXAMCHAIN</h2>
+                    <span>SECURITY ECOSYSTEM</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html">Overview</a>
+                <a href="../digital-twin/digital-twin.html">Digital Twin</a>
+                <a href="../paper-vault/paper-vault.html">Paper Vault</a>
+                <a href="../authorization/authorization.html">Authorization</a>
+                <a href="../blockchain/blockchain.html">Blockchain Ledger</a>
+                <a href="../distribution/distribution.html">Distribution</a>
+                <a href="../security-monitor/security-monitor.html">Security Monitor</a>
+                <a href="../audit-trail/audit-trail.html">Audit Trail</a>
+                <a class="active" href="users.html">User Management</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-indicator"><span></span> SYSTEM OPERATIONAL</div>
+                <button id="logoutButton" class="logout-button">Sign Out <span>↗</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-toggle" id="sidebarToggle">☰</button>
+                <div class="breadcrumb">Administration <span>/</span> User Management</div>
+                <div class="topbar-profile">
+                    <div class="profile-avatar" id="profileAvatar">A</div>
+                    <div>
+                        <strong id="profileName">Administrator</strong>
+                        <span id="profileRole">System Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">IDENTITY & ACCESS CONTROL</div>
+                    <h1>User <span>Management</span></h1>
+                    <p>Control institutional identities, administrative privileges and platform access.</p>
+                </div>
+                <button class="primary-button" id="addUserButton">＋ Add New User</button>
+            </section>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <span>Total Registered Users</span>
+                    <h2 id="totalUsers">00</h2>
+                    <small>Institutional identities</small>
+                </div>
+                <div class="metric-card">
+                    <span>Active Accounts</span>
+                    <h2 id="activeUsers">00</h2>
+                    <small>Currently enabled</small>
+                </div>
+                <div class="metric-card">
+                    <span>Restricted Accounts</span>
+                    <h2 id="inactiveUsers">00</h2>
+                    <small>Access disabled</small>
+                </div>
+                <div class="metric-card">
+                    <span>Administrative Roles</span>
+                    <h2 id="adminUsers">00</h2>
+                    <small>Privileged identities</small>
+                </div>
+            </section>
+
+            <section class="registry-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">IDENTITY DIRECTORY</span>
+                        <h2>Institutional User Registry</h2>
+                    </div>
+                    <div class="registry-count" id="registryCount">0 RECORDS</div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchUsers" placeholder="Search by name, ID or role...">
+                    </div>
+                    <select id="roleFilter">
+                        <option value="all">All Roles</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Controller">Controller</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IDENTITY</th>
+                                <th>USER ID</th>
+                                <th>ACCESS ROLE</th>
+                                <th>STATUS</th>
+                                <th>REGISTERED</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="emptyState" hidden>
+                    <div>⌕</div>
+                    <h3>No matching identities</h3>
+                    <p>Try adjusting your search or filter criteria.</p>
+                </div>
+            </section>
+
+            <section class="bottom-panel">
+                <div class="access-card">
+                    <span class="eyebrow">ACCESS GOVERNANCE</span>
+                    <h2>Role-Based Access Architecture</h2>
+                    <p>Platform permissions are organized around institutional responsibilities.</p>
+                    <div class="role-line"><span class="role-dot principal"></span><strong>Principal</strong><span>Executive authorization</span></div>
+                    <div class="role-line"><span class="role-dot controller"></span><strong>Controller</strong><span>Examination governance</span></div>
+                    <div class="role-line"><span class="role-dot administrator"></span><strong>Administrator</strong><span>Platform administration</span></div>
+                </div>
+                <div class="activity-card">
+                    <span class="eyebrow">LATEST OPERATIONS</span>
+                    <h2>Identity Activity</h2>
+                    <div id="userActivity" class="activity-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="userModal">
+        <div class="user-modal">
+            <div class="modal-heading">
+                <div>
+                    <span class="eyebrow">IDENTITY CONFIGURATION</span>
+                    <h2 id="modalTitle">Register New User</h2>
+                </div>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+
+            <form id="userForm">
+                <input type="hidden" id="editingUserId">
+                <label for="userName">Full Name</label>
+                <input id="userName" type="text" placeholder="Enter institutional name" required maxlength="70">
+
+                <label for="userRole">Access Role</label>
+                <select id="userRole" required>
+                    <option value="">Select access role</option>
+                    <option value="Principal">Principal</option>
+                    <option value="Controller">Controller</option>
+                    <option value="Administrator">Administrator</option>
+                </select>
+
+                <label for="userStatus">Account Status</label>
+                <select id="userStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+                    <button type="submit" class="primary-button" id="saveUserButton">Create Identity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="../js/utilities.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/authentication.js"></script>
+    <script src="users.js"></script>
+</body>
+</html>

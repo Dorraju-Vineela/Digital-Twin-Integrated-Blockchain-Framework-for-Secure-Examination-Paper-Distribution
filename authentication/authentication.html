@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>Secure Access | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="authentication.css">
+
+    <script src="../js/utilities.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/authentication.js" defer></script>
+    <script src="authentication.js" defer></script>
+</head>
+<body>
+    <div class="auth-background">
+        <div class="auth-glow glow-one"></div>
+        <div class="auth-glow glow-two"></div>
+        <div class="auth-grid"></div>
+    </div>
+
+    <main class="auth-layout">
+        <section class="auth-brand-section">
+            <a href="../index.html" class="auth-brand">
+                <span class="brand-symbol">E</span>
+                <span>EXAM<span>CHAIN</span></span>
+            </a>
+
+            <div class="auth-introduction">
+                <div class="auth-eyebrow">
+                    <span class="live-dot"></span>
+                    SECURE EXAMINATION INFRASTRUCTURE
+                </div>
+
+                <h1>
+                    Security Beyond
+                    <span>Conventional Boundaries.</span>
+                </h1>
+
+                <p>
+                    A digital twin-integrated blockchain framework
+                    designed to protect examination integrity through
+                    cryptographic verification and multi-signature authorization.
+                </p>
+            </div>
+
+            <div class="auth-security-features">
+                <div class="feature-item">
+                    <span class="feature-icon">01</span>
+                    <div>
+                        <strong>Cryptographic Integrity</strong>
+                        <small>SHA-256 document fingerprinting</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">02</span>
+                    <div>
+                        <strong>Multi-Signature Governance</strong>
+                        <small>Controlled examination authorization</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">03</span>
+                    <div>
+                        <strong>Digital Twin Intelligence</strong>
+                        <small>Simulated distribution monitoring</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-footer">
+                EXAMCHAIN RESEARCH PROTOTYPE · 2026
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-card">
+                <div class="auth-card-heading">
+                    <div class="lock-icon">⌑</div>
+                    <span class="form-label">IDENTITY VERIFICATION</span>
+                    <h2>Welcome back.</h2>
+                    <p>Authenticate to access the command environment.</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="userName">Authorized Identity</label>
+                        <input
+                            type="text"
+                            id="userName"
+                            placeholder="Enter your registered name"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userRole">Access Designation</label>
+                        <select id="userRole" required>
+                            <option value="">Select your authorized role</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Controller">Controller of Examinations</option>
+                            <option value="Administrator">Examination Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="auth-notice">
+                        <span>◆</span>
+                        Access is restricted to registered examination authorities.
+                    </div>
+
+                    <button type="submit" class="auth-submit" id="loginButton">
+                        <span>Authenticate & Continue</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="auth-message" id="authMessage" role="status"></p>
+                </form>
+
+                <div class="auth-divider">
+                    <span>PROTECTED ENVIRONMENT</span>
+                </div>
+
+                <div class="auth-encryption-status">
+                    <span class="encryption-dot"></span>
+                    <span>SECURITY MONITORING ACTIVE</span>
+                    <span class="encryption-version">SHA-256</span>
+                </div>
+
+                <a href="../index.html" class="back-link">
+                    ← Return to EXAMCHAIN
+                </a>
+            </div>
+
+            <div class="auth-bottom-note">
+                Authorized personnel only · All prototype access events are logged
+            </div>
+        </section>
+    </main>
+</body>
+</html>

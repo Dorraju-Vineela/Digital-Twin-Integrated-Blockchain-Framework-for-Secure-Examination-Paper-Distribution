@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b18">
+    <meta name="description" content="EXAMCHAIN - Digital Twin Integrated Blockchain Framework for Secure Examination Paper Distribution.">
+
+    <title>EXAMCHAIN | Secure Examination Infrastructure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <div id="background-canvas"></div>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="app-wrapper">
+
+        <header class="main-header">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <span>EX</span>
+                    <div class="brand-pulse"></div>
+                </div>
+
+                <div class="brand-details">
+                    <h2>EXAM<span>CHAIN</span></h2>
+                    <small>SECURE EXAM INFRASTRUCTURE</small>
+                </div>
+            </a>
+
+            <nav class="main-navigation">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#technology" class="nav-link">Technology</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#security" class="nav-link">Security</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="network-status">
+                    <span class="status-indicator"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <a href="authentication/authentication.html" class="header-login">
+                    Access Portal <span>↗</span>
+                </a>
+            </div>
+
+            <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </header>
+
+        <main>
+
+            <section class="hero-section" id="overview">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        NEXT-GENERATION EXAMINATION SECURITY
+                    </div>
+
+                    <h1>
+                        The Future of
+                        <span class="gradient-text">Examination</span>
+                        <span class="gradient-text">Security.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        An intelligent security infrastructure integrating
+                        Digital Twin technology, blockchain immutability and
+                        multi-signature authorization to redefine secure
+                        examination paper distribution.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="dashboard/dashboard.html" class="primary-button">
+                            Launch Command Center
+                            <span>↗</span>
+                        </a>
+
+                        <a href="#architecture" class="secondary-button">
+                            Explore Architecture
+                            <span>↓</span>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+
+                        <div class="trust-item">
+                            <span class="trust-icon">⬡</span>
+                            <div>
+                                <strong>Blockchain</strong>
+                                <small>Immutable Ledger</small>
+                            </div>
+                        </div>
+
+                        <div class="trust-divider"></div>
+
+                        <div class="trust-item">
+                            <span class="trust-icon">◎</span>
+                            <div>
+                                <strong>Digital Twin</strong>
+                                <small>Live Simulation</small>
+                            </div>
+                        </div>
+
+                        <div class="trust-divider"></div>
+
+                        <div class="trust-item">
+                            <span class="trust-icon">⌘</span>
+                            <div>
+                                <strong>Multi-Signature</strong>
+                                <small>Access Governance</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="orbit orbit-outer">
+                        <div class="orbit-node node-one"></div>
+                        <div class="orbit-node node-two"></div>
+                    </div>
+
+                    <div class="orbit orbit-middle">
+                        <div class="orbit-node node-three"></div>
+                    </div>
+
+                    <div class="orbit orbit-inner"></div>
+
+                    <div class="core-container">
+
+                        <div class="core-ring"></div>
+                        <div class="core-ring core-ring-two"></div>
+
+                        <div class="core-icon">
+                            <span>⬡</span>
+                        </div>
+
+                        <div class="core-label">
+                            <strong>EXAMCHAIN</strong>
+                            <small>SECURE NETWORK</small>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card card-blockchain">
+                        <span class="floating-icon">⬡</span>
+                        <div>
+                            <strong>BLOCKCHAIN</strong>
+                            <small>Ledger Integrity</small>
+                        </div>
+                        <span class="mini-status"></span>
+                    </div>
+
+                    <div class="floating-card card-twin">
+                        <span class="floating-icon">◎</span>
+                        <div>
+                            <strong>DIGITAL TWIN</strong>
+                            <small>Environment Synced</small>
+                        </div>
+                        <span class="mini-status"></span>
+                    </div>
+
+                    <div class="floating-card card-security">
+                        <span class="floating-icon">⌑</span>
+                        <div>
+                            <strong>SECURITY LAYER</strong>
+                            <small>Authorization Active</small>
+                        </div>
+                        <span class="mini-status"></span>
+                    </div>
+
+                    <div class="visual-coordinate">
+                        NETWORK TOPOLOGY / 001
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="metrics-section">
+
+                <div class="metric-card">
+                    <span class="metric-label">SECURITY ARCHITECTURE</span>
+                    <h2>256<span>-BIT</span></h2>
+                    <p>SHA-256 fingerprinting</p>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">AUTHORIZATION MODEL</span>
+                    <h2>3<span>-LEVEL</span></h2>
+                    <p>Multi-authority approval</p>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">DISTRIBUTION MODEL</span>
+                    <h2>END<span>-TO-END</span></h2>
+                    <p>Verified document lifecycle</p>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">MONITORING SYSTEM</span>
+                    <h2>REAL<span>-TIME</span></h2>
+                    <p>Digital twin simulation</p>
+                </div>
+
+            </section>
+
+            <section class="technology-section" id="technology">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">CORE TECHNOLOGIES / 01</span>
+
+                    <h2>
+                        Engineering Trust Through
+                        <span class="gradient-text">Intelligent Security.</span>
+                    </h2>
+
+                    <p>
+                        Four interconnected technological layers establish
+                        a transparent, verifiable and controlled examination
+                        distribution ecosystem.
+                    </p>
+
+                </div>
+
+                <div class="technology-grid">
+
+                    <article class="technology-card">
+
+                        <div class="tech-number">01 / INFRASTRUCTURE</div>
+
+                        <div class="tech-icon">⬡</div>
+
+                        <h3>Blockchain Infrastructure</h3>
+
+                        <p>
+                            Cryptographic document fingerprints, chained
+                            transaction records and tamper-evident ledger
+                            verification.
+                        </p>
+
+                        <span class="tech-tag">IMMUTABLE RECORDS</span>
+
+                    </article>
+
+                    <article class="technology-card">
+
+                        <div class="tech-number">02 / SIMULATION</div>
+
+                        <div class="tech-icon">◎</div>
+
+                        <h3>Digital Twin Ecosystem</h3>
+
+                        <p>
+                            A virtual representation of examination
+                            authorities, storage facilities and institutional
+                            distribution networks.
+                        </p>
+
+                        <span class="tech-tag">LIVE ENVIRONMENT MODEL</span>
+
+                    </article>
+
+                    <article class="technology-card">
+
+                        <div class="tech-number">03 / GOVERNANCE</div>
+
+                        <div class="tech-icon">⌘</div>
+
+                        <h3>Multi-Signature Security</h3>
+
+                        <p>
+                            Role-based authorization with independent
+                            institutional approvals before examination
+                            paper release.
+                        </p>
+
+                        <span class="tech-tag">CONTROLLED AUTHORIZATION</span>
+
+                    </article>
+
+                    <article class="technology-card">
+
+                        <div class="tech-number">04 / INTELLIGENCE</div>
+
+                        <div class="tech-icon">⌬</div>
+
+                        <h3>Intelligent Threat Monitoring</h3>
+
+                        <p>
+                            Security event monitoring, suspicious access
+                            detection and simulated threat response.
+                        </p>
+
+                        <span class="tech-tag">SECURITY ANALYTICS</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="architecture-section" id="architecture">
+
+                <div class="architecture-content">
+
+                    <div class="section-eyebrow">
+                        SYSTEM ARCHITECTURE / 02
+                    </div>
+
+                    <h2>
+                        From Examination Creation
+                        to <span class="gradient-text">Verified Delivery.</span>
+                    </h2>
+
+                    <p>
+                        EXAMCHAIN coordinates the complete lifecycle of
+                        examination papers through cryptographic validation,
+                        institutional authorization and distributed monitoring.
+                    </p>
+
+                    <a href="dashboard/dashboard.html" class="architecture-link">
+                        Explore Command Dashboard ↗
+                    </a>
+
+                </div>
+
+                <div class="architecture-flow">
+
+                    <div class="flow-node">
+                        <span>01</span>
+                        <strong>REGISTER</strong>
+                        <small>Paper Registration</small>
+                    </div>
+
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-node">
+                        <span>02</span>
+                        <strong>FINGERPRINT</strong>
+                        <small>SHA-256 Hashing</small>
+                    </div>
+
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-node">
+                        <span>03</span>
+                        <strong>AUTHORIZE</strong>
+                        <small>Multi-Signature</small>
+                    </div>
+
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-node">
+                        <span>04</span>
+                        <strong>RECORD</strong>
+                        <small>Blockchain Ledger</small>
+                    </div>
+
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-node">
+                        <span>05</span>
+                        <strong>DISTRIBUTE</strong>
+                        <small>Verified Delivery</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="security-section" id="security">
+
+                <div class="security-panel">
+
+                    <div class="security-copy">
+
+                        <span class="section-eyebrow">
+                            TRUST / TRANSPARENCY / VERIFICATION
+                        </span>
+
+                        <h2>
+                            Security Is Not an
+                            Afterthought.
+                            <span class="gradient-text">It's the Foundation.</span>
+                        </h2>
+
+                        <p>
+                            Every examination paper follows a controlled
+                            lifecycle, where cryptographic integrity,
+                            institutional accountability and transparent
+                            monitoring work together.
+                        </p>
+
+                    </div>
+
+                    <div class="security-indicators">
+
+                        <div class="security-indicator">
+                            <span>01</span>
+                            <div>
+                                <strong>Document Integrity</strong>
+                                <small>Cryptographic fingerprint verification</small>
+                            </div>
+                            <span class="indicator-check">✓</span>
+                        </div>
+
+                        <div class="security-indicator">
+                            <span>02</span>
+                            <div>
+                                <strong>Authority Verification</strong>
+                                <small>Independent institutional approvals</small>
+                            </div>
+                            <span class="indicator-check">✓</span>
+                        </div>
+
+                        <div class="security-indicator">
+                            <span>03</span>
+                            <div>
+                                <strong>Transaction Transparency</strong>
+                                <small>Verifiable blockchain records</small>
+                            </div>
+                            <span class="indicator-check">✓</span>
+                        </div>
+
+                        <div class="security-indicator">
+                            <span>04</span>
+                            <div>
+                                <strong>Continuous Monitoring</strong>
+                                <small>Digital twin security simulation</small>
+                            </div>
+                            <span class="indicator-check">✓</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="main-footer">
+
+            <div class="footer-brand">
+                <strong>EXAM<span>CHAIN</span></strong>
+                <p>Secure Examination Infrastructure.</p>
+            </div>
+
+            <div class="footer-center">
+                DIGITAL TWIN INTEGRATED BLOCKCHAIN FRAMEWORK
+            </div>
+
+            <div class="footer-right">
+                RESEARCH PROTOTYPE · 2026
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

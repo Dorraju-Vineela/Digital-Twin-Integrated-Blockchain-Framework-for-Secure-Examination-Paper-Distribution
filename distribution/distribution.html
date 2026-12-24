@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+    <title>Secure Distribution | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="distribution.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<div class="distribution-background">
+    <canvas id="distributionCanvas"></canvas>
+    <div class="distribution-grid"></div>
+    <div class="distribution-glow"></div>
+</div>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-symbol">E</div>
+            <div>
+                <h2>EXAMCHAIN</h2>
+                <span>SECURITY ECOSYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">WORKSPACE</div>
+
+        <nav class="sidebar-navigation">
+            <a href="../dashboard/dashboard.html"><span>◈</span> Command Center</a>
+            <a href="../digital-twin/digital-twin.html"><span>⬡</span> Digital Twin</a>
+            <a href="../paper-vault/paper-vault.html"><span>▣</span> Secure Paper Vault</a>
+            <a href="../authorization/authorization.html"><span>✧</span> Authorization</a>
+            <a href="../blockchain/blockchain.html"><span>⛓</span> Blockchain Ledger</a>
+            <a href="distribution.html" class="active"><span>⇢</span> Distribution</a>
+            <a href="../security-monitor/security-monitor.html"><span>◉</span> Security Monitor</a>
+            <a href="../audit/audit.html"><span>≋</span> Audit Trail</a>
+            <a href="../users/users.html"><span>♙</span> User Management</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="network-indicator"></div>
+            <div>
+                <strong>LOCAL NETWORK</strong>
+                <span>Prototype Environment</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <div>
+                    <div class="breadcrumb">INFRASTRUCTURE / <span>SECURE DISTRIBUTION</span></div>
+                    <h1>Distribution Control Center</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    GATEWAY MONITORING
+                </div>
+
+                <div class="profile-panel">
+                    <div class="profile-avatar" id="profileAvatar">E</div>
+                    <div>
+                        <strong id="profileName">Administrator</strong>
+                        <span id="profileRole">System Authority</span>
+                    </div>
+                </div>
+
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <section class="distribution-heading">
+            <div>
+                <div class="eyebrow"><span></span> SECURE EXAMINATION DELIVERY PROTOCOL</div>
+                <h2>Intelligent <span>Distribution Gateway</span></h2>
+                <p>Controlled examination-paper delivery through multi-signature authorization and blockchain-recorded transactions.</p>
+            </div>
+
+            <div class="gateway-status-card">
+                <span>GATEWAY STATUS</span>
+                <strong id="gatewayStatus">INITIALIZING</strong>
+                <small>EXC-DISTRIBUTION-01</small>
+            </div>
+        </section>
+
+        <section class="distribution-stats">
+            <article class="stat-card">
+                <div class="stat-icon cyan">⇢</div>
+                <div>
+                    <span>TOTAL DISTRIBUTIONS</span>
+                    <strong id="totalDistributions">00</strong>
+                    <small>Recorded delivery operations</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <span>SUCCESSFUL DELIVERIES</span>
+                    <strong id="successfulDeliveries">00</strong>
+                    <small>Confirmed delivery records</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">⌁</div>
+                <div>
+                    <span>AUTHORIZED PAPERS</span>
+                    <strong id="authorizedPapers">00</strong>
+                    <small>Eligible for distribution</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon blue">⛓</div>
+                <div>
+                    <span>BLOCKCHAIN RECORDS</span>
+                    <strong id="transactionCount">00</strong>
+                    <small>Ledger transactions</small>
+                </div>
+            </article>
+        </section>
+
+        <section class="integration-grid">
+
+            <article class="integration-card metamask-card">
+                <div class="integration-heading">
+                    <div class="integration-brand metamask-logo">M</div>
+                    <div>
+                        <span>WALLET AUTHENTICATION</span>
+                        <h3>MetaMask Wallet</h3>
+                    </div>
+                    <div class="connection-state" id="walletIndicator">
+                        <i></i> DISCONNECTED
+                    </div>
+                </div>
+
+                <div class="wallet-identity">
+                    <span>ACTIVE WALLET ADDRESS</span>
+                    <strong id="walletAddress">Not connected</strong>
+                </div>
+
+                <div class="wallet-details">
+                    <div>
+                        <span>NETWORK</span>
+                        <strong id="walletNetwork">Awaiting connection</strong>
+                    </div>
+                    <div>
+                        <span>CHAIN ID</span>
+                        <strong id="walletChainId">---</strong>
+                    </div>
+                </div>
+
+                <div class="wallet-actions">
+                    <button id="connectWallet" class="primary-action">CONNECT METAMASK</button>
+                    <button id="disconnectWallet" class="secondary-action">DISCONNECT</button>
+                </div>
+
+                <div class="integration-footnote">
+                    <span class="security-dot"></span>
+                    Wallet interaction status
+                    <strong id="walletMessage">Awaiting wallet connection</strong>
+                </div>
+            </article>
+
+            <article class="integration-card ganache-card">
+                <div class="integration-heading">
+                    <div class="integration-brand ganache-logo">G</div>
+                    <div>
+                        <span>LOCAL BLOCKCHAIN INFRASTRUCTURE</span>
+                        <h3>Ganache Network</h3>
+                    </div>
+                    <div class="connection-state" id="ganacheIndicator">
+                        <i></i> OFFLINE
+                    </div>
+                </div>
+
+                <div class="rpc-display">
+                    <span>RPC ENDPOINT</span>
+                    <strong id="rpcEndpoint">http://127.0.0.1:7545</strong>
+                </div>
+
+                <div class="wallet-details">
+                    <div>
+                        <span>NETWORK ID</span>
+                        <strong id="ganacheChainId">1337</strong>
+                    </div>
+                    <div>
+                        <span>BLOCK HEIGHT</span>
+                        <strong id="ganacheBlockHeight">---</strong>
+                    </div>
+                </div>
+
+                <div class="wallet-actions">
+                    <button id="connectGanache" class="primary-action">CONNECT GANACHE</button>
+                    <button id="refreshNetwork" class="secondary-action">REFRESH STATUS</button>
+                </div>
+
+                <div class="integration-footnote">
+                    <span class="security-dot"></span>
+                    RPC connectivity
+                    <strong id="ganacheMessage">Awaiting local node</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- <section class="glass-panel distribution-stage">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">DISTRIBUTED DELIVERY INFRASTRUCTURE</span>
+                    <h3>3D Examination Distribution Network</h3>
+                </div>
+
+                <div class="stage-status">
+                    <i></i> NETWORK SIMULATION
+                </div>
+            </div>
+
+            <div class="network-viewport">
+                <canvas id="distributionNetworkCanvas"></canvas>
+
+                <div class="network-overlay network-top-left">
+                    <span>NETWORK TOPOLOGY</span>
+                    <strong>EXC-DTN-01</strong>
+                </div>
+
+                <div class="network-overlay network-top-right">
+                    <span>TRANSMISSION SECURITY</span>
+                    <strong>ENCRYPTED CHANNEL</strong>
+                </div>
+
+                <div class="network-overlay network-bottom-left">
+                    <span>ACTIVE DELIVERY NODES</span>
+                    <strong id="activeNodes">05 NODES</strong>
+                </div>
+
+                <div class="network-overlay network-bottom-right">
+                    <span>PACKET STATUS</span>
+                    <strong id="packetStatus">STANDBY</strong>
+                </div>
+            </div>
+
+            <div class="network-legend">
+                <span><i class="legend-node authority"></i> Examination Authority</span>
+                <span><i class="legend-node vault"></i> Secure Vault</span>
+                <span><i class="legend-node gateway"></i> Distribution Gateway</span>
+                <span><i class="legend-node centre"></i> Examination Centre</span>
+            </div>
+        </section> -->
+
+        <section class="distribution-workspace">
+
+            <article class="glass-panel release-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CONTROLLED PAPER RELEASE</span>
+                        <h3>Distribution Authorization</h3>
+                    </div>
+                    <span class="release-badge">MULTI-SIGNATURE GATE</span>
+                </div>
+
+                <div class="release-form">
+
+                    <div class="form-group">
+                        <label for="paperSelect">AUTHORIZED EXAMINATION PAPER</label>
+                        <select id="paperSelect">
+                            <option value="">Select an authorized paper</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destinationSelect">DESTINATION INSTITUTION</label>
+                        <select id="destinationSelect">
+                            <option value="">Select examination centre</option>
+                            <option value="University Examination Centre">University Examination Centre</option>
+                            <option value="Engineering Examination Block">Engineering Examination Block</option>
+                            <option value="Central Examination Hall">Central Examination Hall</option>
+                            <option value="Regional Examination Centre">Regional Examination Centre</option>
+                        </select>
+                    </div>
+
+                    <div class="release-security">
+                        <div class="security-check">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Multi-Signature Authorization</strong>
+                                <small id="signatureCheck">Waiting for paper selection</small>
+                            </div>
+                        </div>
+
+                        <div class="security-check">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Integrity Verification</strong>
+                                <small id="integrityCheck">Waiting for paper selection</small>
+                            </div>
+                        </div>
+
+                        <div class="security-check">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Blockchain Ledger</strong>
+                                <small id="ledgerCheck">Local ledger initialized</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="initiateDistribution" class="distribution-action">
+                        <span>⇢</span> INITIATE SECURE DISTRIBUTION
+                    </button>
+
+                    <div id="distributionMessage" class="distribution-message">
+                        Select an authorized examination paper to begin.
+                    </div>
+                </div>
+            </article>
+
+            <article class="glass-panel transaction-console">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">TRANSACTION EXECUTION</span>
+                        <h3>Blockchain Transaction Console</h3>
+                    </div>
+                    <div class="console-indicator">READY</div>
+                </div>
+
+                <div class="transaction-steps">
+                    <div class="transaction-step" id="stepAuthorization">
+                        <div class="step-number">01</div>
+                        <div>
+                            <strong>Authorization Check</strong>
+                            <span>Verifying approval signatures</span>
+                        </div>
+                        <i>○</i>
+                    </div>
+
+                    <div class="transaction-step" id="stepWallet">
+                        <div class="step-number">02</div>
+                        <div>
+                            <strong>Wallet Verification</strong>
+                            <span>Validating transaction authority</span>
+                        </div>
+                        <i>○</i>
+                    </div>
+
+                    <div class="transaction-step" id="stepSigning">
+                        <div class="step-number">03</div>
+                        <div>
+                            <strong>Transaction Signing</strong>
+                            <span>Generating authorization proof</span>
+                        </div>
+                        <i>○</i>
+                    </div>
+
+                    <div class="transaction-step" id="stepConfirmation">
+                        <div class="step-number">04</div>
+                        <div>
+                            <strong>Blockchain Confirmation</strong>
+                            <span>Recording distribution event</span>
+                        </div>
+                        <i>○</i>
+                    </div>
+
+                    <div class="transaction-step" id="stepDelivery">
+                        <div class="step-number">05</div>
+                        <div>
+                            <strong>Secure Delivery</strong>
+                            <span>Transmitting examination paper</span>
+                        </div>
+                        <i>○</i>
+                    </div>
+                </div>
+
+                <div class="console-footer">
+                    <span>EXECUTION ENGINE</span>
+                    <strong id="executionStatus">STANDBY</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="glass-panel delivery-history">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">DISTRIBUTION AUDIT RECORDS</span>
+                    <h3>Delivery Transaction History</h3>
+                </div>
+
+                <button id="refreshDeliveries" class="refresh-button">↻ REFRESH</button>
+            </div>
+
+            <div class="history-table">
+                <div class="history-header">
+                    <span>REFERENCE</span>
+                    <span>EXAMINATION PAPER</span>
+                    <span>DESTINATION</span>
+                    <span>TRANSACTION HASH</span>
+                    <span>STATUS</span>
+                </div>
+
+                <div id="deliveryHistory">
+                    <div class="empty-history">No distribution records available.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="distribution-footer">
+            <span>EXAMCHAIN SECURE DISTRIBUTION INFRASTRUCTURE</span>
+            <span>METAMASK · GANACHE · SHA-256 · PROTOTYPE ENVIRONMENT</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/utilities.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/authentication.js"></script>
+<script src="../js/blockchain-engine.js"></script>
+<script src="../js/digital-twin-engine.js"></script>
+<script src="../js/security-engine.js"></script>
+<script src="distribution.js"></script>
+
+</body>
+</html>

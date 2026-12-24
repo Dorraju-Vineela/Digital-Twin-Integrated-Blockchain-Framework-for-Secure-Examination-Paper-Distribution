@@ -1,0 +1,221 @@
+
+.network-viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+        transparent 48%,
+        rgba(54, 217, 255, 0.055) 50%,
+        transparent 52%
+    );
+    background-size: 100% 9px;
+    animation: twinScan 5s linear infinite;
+}
+
+.network-node {
+    animation: nodeFloat 4s ease-in-out infinite;
+}
+
+.network-node:nth-child(2) {
+    animation-delay: .6s;
+}
+
+.network-node:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+.network-node:nth-child(4) {
+    animation-delay: 1.8s;
+}
+
+.network-node:nth-child(5) {
+    animation-delay: 2.4s;
+}
+
+.network-node::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid transparent;
+    background: linear-gradient(120deg, #36d9ff55, transparent, #a47aff55) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.network-node .node-icon {
+    animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+.network-node.transmitting {
+    border-color: var(--twin-cyan);
+    box-shadow: 0 0 30px #36d9ff66;
+}
+
+.network-node.compromised {
+    border-color: var(--twin-red);
+    box-shadow: 0 0 30px #ff536d66;
+    animation: threatPulse .8s ease-in-out infinite;
+}
+
+.network-node.offline {
+    filter: grayscale(.8);
+    opacity: .4;
+}
+
+.network-packet {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    z-index: 5;
+    border-radius: 50%;
+    background: #8df4ff;
+    box-shadow: 0 0 12px #36d9ff, 0 0 25px #36d9ff;
+    pointer-events: none;
+}
+
+.network-packet::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #36d9ff66;
+    border-radius: 50%;
+    animation: packetRipple 1s ease-out infinite;
+}
+
+.transmission-active .network-grid {
+    animation: gridFlow 2s linear infinite;
+}
+
+.transmission-active .network-status {
+    animation: statusBlink .8s ease-in-out infinite;
+}
+
+.response-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.response-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #36d9ff, transparent);
+    animation: responseSweep 3s linear infinite;
+}
+
+.twin-metric {
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+}
+
+.twin-metric:hover {
+    transform: translateY(-3px);
+    border-color: #36d9ff66;
+}
+
+.twin-metric::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -35px;
+    bottom: -55px;
+    background: #36d9ff12;
+    border-radius: 50%;
+    filter: blur(15px);
+}
+
+.event-stream > div {
+    animation: eventAppear .3s ease-out;
+}
+
+@keyframes twinScan {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 100px;
+    }
+}
+
+@keyframes nodeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 transparent;
+    }
+    50% {
+        box-shadow: 0 0 15px #36d9ff55;
+    }
+}
+
+@keyframes threatPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #ff536d44;
+    }
+    50% {
+        box-shadow: 0 0 30px #ff536d99;
+    }
+}
+
+@keyframes packetRipple {
+    from {
+        transform: scale(.5);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes gridFlow {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 35px 35px;
+    }
+}
+
+@keyframes responseSweep {
+    to {
+        left: 150%;
+    }
+}
+
+@keyframes eventAppear {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-viewport::after,
+    .network-node,
+    .network-node .node-icon,
+    .response-box::after,
+    .network-grid {
+        animation: none;
+    }
+}

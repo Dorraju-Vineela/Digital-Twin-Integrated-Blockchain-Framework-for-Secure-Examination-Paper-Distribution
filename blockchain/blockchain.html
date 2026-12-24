@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+    <title>Blockchain Ledger | EXAMCHAIN</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="blockchain.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<div class="ledger-background">
+    <canvas id="ledgerCanvas"></canvas>
+    <div class="ledger-grid"></div>
+    <div class="ledger-vignette"></div>
+    <div class="ledger-scanline"></div>
+</div>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-symbol">E</div>
+            <div>
+                <h2>EXAMCHAIN</h2>
+                <span>SECURITY ECOSYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">WORKSPACE</div>
+
+        <nav class="sidebar-navigation">
+            <a href="../dashboard/dashboard.html"><span>◈</span> Command Center</a>
+            <a href="../digital-twin/digital-twin.html"><span>⬡</span> Digital Twin</a>
+            <a href="../paper-vault/paper-vault.html"><span>▣</span> Secure Paper Vault</a>
+            <a href="../authorization/authorization.html"><span>✧</span> Authorization</a>
+            <a href="blockchain.html" class="active"><span>⛓</span> Blockchain Ledger</a>
+            <a href="../distribution/distribution.html"><span>⇢</span> Distribution</a>
+            <a href="../security-monitor/security-monitor.html"><span>◉</span> Security Monitor</a>
+            <a href="../audit/audit.html"><span>≋</span> Audit Trail</a>
+            <a href="../users/users.html"><span>♙</span> User Management</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="network-indicator"></div>
+            <div>
+                <strong>LOCAL NETWORK</strong>
+                <span>Prototype Environment</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <div>
+                    <div class="breadcrumb">INFRASTRUCTURE / <span>BLOCKCHAIN LEDGER</span></div>
+                    <h1>Distributed Ledger Explorer</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    LEDGER MONITORING
+                </div>
+                <div class="profile-panel">
+                    <div class="profile-avatar" id="profileAvatar">E</div>
+                    <div>
+                        <strong id="profileName">Administrator</strong>
+                        <span id="profileRole">System Authority</span>
+                    </div>
+                </div>
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <section class="ledger-heading">
+            <div>
+                <div class="eyebrow"><span></span> IMMUTABLE RECORD INFRASTRUCTURE</div>
+                <h2>Blockchain <span>Command Layer</span></h2>
+                <p>Explore cryptographically linked examination records, transaction history and ledger integrity.</p>
+            </div>
+            <div class="ledger-version">
+                <span>NETWORK PROTOCOL</span>
+                <strong>EXC / 2.0</strong>
+                <small>SHA-256 CONSENSUS SIMULATION</small>
+            </div>
+        </section>
+
+        <section class="ledger-stats">
+            <article class="stat-card">
+                <div class="stat-icon cyan">⛓</div>
+                <div><span>TOTAL BLOCKS</span><strong id="totalBlocks">00</strong><small>Recorded in ledger</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon purple">◈</div>
+                <div><span>TRANSACTIONS</span><strong id="totalTransactions">00</strong><small>Processed records</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div><span>CHAIN INTEGRITY</span><strong id="chainIntegrity">--</strong><small id="integrityCaption">Awaiting verification</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon blue">⌁</div>
+                <div><span>NETWORK STATUS</span><strong id="networkStatus">ONLINE</strong><small>Local ledger environment</small></div>
+            </article>
+        </section>
+
+        <section class="blockchain-stage glass-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">LIVE NETWORK TOPOLOGY</span>
+                    <h3>3D Blockchain Visualization</h3>
+                </div>
+                <div class="stage-controls">
+                    <span class="simulation-badge"><i></i> SIMULATION ACTIVE</span>
+                    <button id="resetCamera">RESET VIEW</button>
+                </div>
+            </div>
+
+            <div class="blockchain-viewport" id="blockchainViewport">
+                <canvas id="chainCanvas"></canvas>
+
+                <div class="viewport-overlay top-left">
+                    <span>NETWORK ID</span>
+                    <strong>EXC-CHAIN-01</strong>
+                </div>
+
+                <div class="viewport-overlay top-right">
+                    <span>CONSENSUS STATUS</span>
+                    <strong class="verified-text">PROOF VERIFIED</strong>
+                </div>
+
+                <div class="viewport-overlay bottom-left">
+                    <span>ENCRYPTION</span>
+                    <strong>SHA-256</strong>
+                </div>
+
+                <div class="viewport-overlay bottom-right">
+                    <span>LEDGER SYNCHRONIZATION</span>
+                    <strong id="syncStatus">SYNCHRONIZED</strong>
+                </div>
+
+                <div class="chain-loading" id="chainLoading">
+                    <div class="loading-orbit"></div>
+                    <span>INITIALIZING BLOCKCHAIN NETWORK</span>
+                </div>
+            </div>
+
+            <div class="chain-legend">
+                <span><i class="legend-dot genesis"></i> Genesis Block</span>
+                <span><i class="legend-dot verified"></i> Verified Block</span>
+                <span><i class="legend-dot active"></i> Latest Block</span>
+                <span><i class="legend-line"></i> Cryptographic Link</span>
+            </div>
+        </section>
+
+        <section class="ledger-content-grid">
+
+            <div class="glass-panel ledger-explorer">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">IMMUTABLE RECORDS</span>
+                        <h3>Block Explorer</h3>
+                    </div>
+                    <button class="refresh-button" id="refreshLedger">↻ REFRESH</button>
+                </div>
+
+                <div class="explorer-search">
+                    <span>⌕</span>
+                    <input type="text" id="blockSearch" placeholder="Search block index, hash or transaction...">
+                </div>
+
+                <div class="block-list-header">
+                    <span>BLOCK</span>
+                    <span>HASH IDENTIFIER</span>
+                    <span>TRANSACTIONS</span>
+                    <span>STATUS</span>
+                </div>
+
+                <div id="blockList" class="block-list">
+                    <div class="empty-ledger">Initializing ledger records...</div>
+                </div>
+            </div>
+
+            <div class="glass-panel block-inspector">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CRYPTOGRAPHIC ANALYSIS</span>
+                        <h3>Block Inspector</h3>
+                    </div>
+                    <span class="inspector-indicator">READY</span>
+                </div>
+
+                <div id="blockDetails" class="block-details">
+                    <div class="inspector-placeholder">
+                        <div class="placeholder-icon">⬡</div>
+                        <strong>Select a block</strong>
+                        <p>Choose a ledger block to inspect its cryptographic properties.</p>
+                    </div>
+                </div>
+
+                <div class="verification-panel">
+                    <div>
+                        <span>CHAIN VALIDATION</span>
+                        <strong id="validationResult">NOT VERIFIED</strong>
+                    </div>
+                    <button id="verifyChain">VERIFY LEDGER</button>
+                </div>
+
+                <div id="validationMessage" class="validation-message">
+                    Run a verification to inspect the integrity of the ledger.
+                </div>
+            </div>
+
+        </section>
+
+        <section class="glass-panel transaction-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">LEDGER ACTIVITY</span>
+                    <h3>Transaction Stream</h3>
+                </div>
+                <span class="stream-status"><i></i> LIVE FEED</span>
+            </div>
+
+            <div class="transaction-table">
+                <div class="transaction-header">
+                    <span>TRANSACTION TYPE</span>
+                    <span>REFERENCE ID</span>
+                    <span>BLOCK</span>
+                    <span>TIMESTAMP</span>
+                    <span>STATUS</span>
+                </div>
+                <div id="transactionList">
+                    <div class="empty-ledger">Waiting for transactions...</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="ledger-footer">
+            <span>EXAMCHAIN BLOCKCHAIN INFRASTRUCTURE</span>
+            <span>SHA-256 · HASH-LINKED LEDGER · PROTOTYPE SIMULATION</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/utilities.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/authentication.js"></script>
+<script src="../js/blockchain-engine.js"></script>
+<script src="blockchain.js"></script>
+
+</body>
+</html>
